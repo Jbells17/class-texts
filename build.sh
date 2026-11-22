@@ -28,6 +28,8 @@ build_course "AmLit Revision Room"            "texts/amlit-revision" "amlit-revi
 build_course "Unit 1 Summative Writing Assessment Revision Room" "texts/amlit-unit1-revision" "amlit-unit1-revision"
 # Unlinked: texts for the Unit 4 ethics pilot seminar (spring 2027).
 build_course "Film Analysis- Ethics"            "texts/film-analysis-ethics" "film-analysis-ethics"
+# Unlinked: texts and Passage Bank for the Unit 3 Catcher in the Rye Socratic seminar.
+build_course "Catcher in the Rye Seminar Reading Room" "texts/catcher-seminar" "catcher-seminar"
 
 echo "==> Done."
 echo "   American Lit: https://jbells17.github.io/class-texts/"
@@ -35,3 +37,4 @@ echo "   Philosophy:   https://jbells17.github.io/class-texts/philosophy/"
 echo "   AmLit Revision: https://jbells17.github.io/class-texts/amlit-revision/"
 echo "   Unit 1 Revision: https://jbells17.github.io/class-texts/amlit-unit1-revision/"
 echo "   Film Analysis- Ethics: https://jbells17.github.io/class-texts/film-analysis-ethics/"
+echo "   Catcher Seminar: https://jbells17.github.io/class-texts/catcher-seminar/"
