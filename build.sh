@@ -30,6 +30,8 @@ build_course "Unit 1 Summative Writing Assessment Revision Room" "texts/amlit-un
 build_course "Film Analysis- Ethics"            "texts/film-analysis-ethics" "film-analysis-ethics"
 # Unlinked: texts and Passage Bank for the Unit 3 Catcher in the Rye Socratic seminar.
 build_course "Catcher in the Rye Seminar Reading Room" "texts/catcher-seminar" "catcher-seminar"
+# Unlinked: texts for the Unit 3 Summative Writing Assessment (reading packet, novel, five unit texts; no Passage Bank).
+build_course "Unit 3 Writing Assessment Reading Room" "texts/unit3-writing" "unit3-writing"
 
 echo "==> Done."
 echo "   American Lit: https://jbells17.github.io/class-texts/"
@@ -38,3 +40,4 @@ echo "   AmLit Revision: https://jbells17.github.io/class-texts/amlit-revision/"
 echo "   Unit 1 Revision: https://jbells17.github.io/class-texts/amlit-unit1-revision/"
 echo "   Film Analysis- Ethics: https://jbells17.github.io/class-texts/film-analysis-ethics/"
 echo "   Catcher Seminar: https://jbells17.github.io/class-texts/catcher-seminar/"
+echo "   Unit 3 Writing: https://jbells17.github.io/class-texts/unit3-writing/"
