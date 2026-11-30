@@ -32,6 +32,8 @@ build_course "Film Analysis- Ethics"            "texts/film-analysis-ethics" "fi
 build_course "Catcher in the Rye Seminar Reading Room" "texts/catcher-seminar" "catcher-seminar"
 # Unlinked: texts for the Unit 3 Summative Writing Assessment (reading packet, novel, five unit texts; no Passage Bank).
 build_course "Unit 3 Writing Assessment Reading Room" "texts/unit3-writing" "unit3-writing"
+# Unlinked: texts for the Unit 2 fall Writing Final (reading packet, The Great Gatsby, Transitions Handout).
+build_course "Unit 2 Writing Final Reading Room" "texts/unit2-writing" "unit2-writing"
 
 echo "==> Done."
 echo "   American Lit: https://jbells17.github.io/class-texts/"
@@ -41,3 +43,4 @@ echo "   Unit 1 Revision: https://jbells17.github.io/class-texts/amlit-unit1-rev
 echo "   Film Analysis- Ethics: https://jbells17.github.io/class-texts/film-analysis-ethics/"
 echo "   Catcher Seminar: https://jbells17.github.io/class-texts/catcher-seminar/"
 echo "   Unit 3 Writing: https://jbells17.github.io/class-texts/unit3-writing/"
+echo "   Unit 2 Writing Final: https://jbells17.github.io/class-texts/unit2-writing/"
