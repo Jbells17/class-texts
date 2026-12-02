@@ -36,6 +36,8 @@ build_course "Unit 3 Writing Assessment Reading Room" "texts/unit3-writing" "uni
 build_course "Unit 2 Writing Final Reading Room" "texts/unit2-writing" "unit2-writing"
 # Unlinked: texts for the Philosophy Unit 3.2 Summative Writing Assessment (The Stranger, four Existentialism texts, four writing handouts).
 build_course "Unit 3.2 Writing Assessment Reading Room" "texts/philosophy-unit3-2-writing" "philosophy-unit3-2-writing"
+# Unlinked: texts for the Philosophy Unit 3.2 Socratic seminar (The Stranger, four Existentialism texts, additional evidence quotes).
+build_course "Seminar 3.2" "texts/seminar3-2" "seminar3-2"
 
 echo "==> Done."
 echo "   American Lit: https://jbells17.github.io/class-texts/"
@@ -47,3 +49,4 @@ echo "   Catcher Seminar: https://jbells17.github.io/class-texts/catcher-seminar
 echo "   Unit 3 Writing: https://jbells17.github.io/class-texts/unit3-writing/"
 echo "   Unit 2 Writing Final: https://jbells17.github.io/class-texts/unit2-writing/"
 echo "   Philosophy Unit 3.2 Writing: https://jbells17.github.io/class-texts/philosophy-unit3-2-writing/"
+echo "   Philosophy Seminar 3.2: https://jbells17.github.io/class-texts/seminar3-2/"
