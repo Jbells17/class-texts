@@ -90,6 +90,13 @@ CSS = """
  .defpop .nores,.defpop .hint{color:var(--muted);font-style:italic;font-size:.85rem}
  .defpop .findbtn{margin-top:.7rem;display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:6px;padding:.4rem .7rem;font-size:.85rem;cursor:pointer;font-family:-apple-system,system-ui,sans-serif}
  .viewer iframe{flex:1 1 auto;border:0;width:100%;background:#525659}
+ .topline{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+ .examback{flex:0 0 auto;background:#1f6f3f;color:#fff;border:2px solid #fff;box-shadow:0 0 0 2px #1f6f3f;border-radius:8px;padding:.55rem 1rem;font-size:1.05rem;font-weight:700;cursor:pointer;white-space:nowrap;font-family:-apple-system,system-ui,sans-serif}
+ .examback:hover,.examback:focus-visible{background:#185a33}
+ .vbar .examback{background:#1f6f3f;border:2px solid #fff;box-shadow:none;padding:.35rem .8rem;font-size:.95rem}
+ .backmsg{display:none;position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:90;max-width:min(520px,92vw);background:#fff;color:var(--ink);border:3px solid #1f6f3f;border-radius:10px;padding:1rem 1.2rem;box-shadow:0 10px 40px rgba(0,0,0,.35);font-family:-apple-system,system-ui,sans-serif;font-size:1rem;line-height:1.5}
+ .backmsg b{color:#1f6f3f}
+ .inframe .examback,.inframe .chromebook-tip{display:none}
 """
 
 APP = r"""
@@ -128,6 +135,36 @@ APP = r"""
       try{ document.exitFullscreen().catch(function(){}); }catch(e){}
     }
   });
+  // "Back to my exam" (added 12/2026 after older Chromebooks in LockDown Browser
+  // ignored Ctrl+Tab). LDB opens this room one of two ways, and a click works
+  // for both even when the PDF viewer is swallowing keyboard shortcuts:
+  //   - in the exam's own window (the exam was replaced): there is history
+  //     behind this page -> go back to it. NEVER window.close() here: that
+  //     could close LockDown Browser's exam window itself.
+  //   - in a fresh window of its own (no history behind it) -> window.close()
+  // HIST0 is measured at load, before PDF/search jumps add iframe entries to the
+  // tab's history; going back by (entries added + 1) skips those and lands on
+  // the page that opened the room.
+  // When the room is embedded in the exam with an iframe, the button is hidden:
+  // going back from a frame could navigate the exam page itself.
+  var EMBEDDED=false, HIST0=history.length;
+  try{ EMBEDDED=(window.self!==window.top); }catch(e){ EMBEDDED=true; }
+  if(EMBEDDED) document.body.className+=' inframe';
+  window.backToExam=function(){
+    if(EMBEDDED) return;
+    var gone=false;
+    window.addEventListener('pagehide',function(){ gone=true; });
+    if(HIST0>1){
+      try{ history.go(-(Math.max(0,history.length-HIST0)+1)); }catch(e){}
+    } else {
+      try{ window.close(); }catch(e){}
+    }
+    setTimeout(function(){
+      if(gone || window.closed) return;
+      var m=document.getElementById('backmsg'); if(m) m.style.display='block';
+    }, 1500);
+  };
+  window.hideBackMsg=function(){ var m=document.getElementById('backmsg'); if(m) m.style.display='none'; };
   function blobURL(i){
     if(BLOBS[i]) return BLOBS[i];
     var s=document.getElementById('d'+i).textContent.trim();
@@ -272,9 +309,13 @@ HEAD = (
     '<meta name="robots" content="noindex,nofollow">\n'
     "<title>%TITLE%</title>\n<style>" + CSS + "</style></head>\n"
     '<body><div class="wrap">\n'
-    "<header><h1>%TITLE%</h1><p class=\"subtitle\">Texts available during this quiz</p></header>\n"
+    "<header><div class=\"topline\"><div><h1>%TITLE%</h1><p class=\"subtitle\">Texts available during this quiz</p></div>"
+    '<button class="examback" type="button" onclick="backToExam()">&#8617; Back to my exam</button></div></header>\n'
     '<p class="note">Click a text to open it. Inside a text, the search box jumps to a page and the define box looks up a word. '
-    '<b>Chromebook tip:</b> if this site goes full screen and you can\'t get back to your exam, press <b>Ctrl&nbsp;+&nbsp;Tab</b>.</p>\n'
+    '<span class="chromebook-tip"><b>Stuck?</b> Click the green <b>Back to my exam</b> button, or press <b>Ctrl&nbsp;+&nbsp;Tab</b>.</span></p>\n'
+    '<div class="backmsg" id="backmsg" role="alert">This page couldn\'t take you back by itself. '
+    'Press <b>Ctrl&nbsp;+&nbsp;Tab</b>. If that doesn\'t work, raise your hand. <b>Your answers are saved.</b>'
+    '<div style="text-align:right;margin-top:.6rem"><button class="examback" type="button" onclick="hideBackMsg()">OK</button></div></div>\n'
 ).replace("%TITLE%", TITLE)
 
 FOOT = "<footer>Mountain View High School · English</footer>\n</div>" + APP + "\n</body></html>\n"
@@ -301,7 +342,7 @@ for i, p in enumerate(pdfs):
         f'autocomplete="off">'
         f'<input id="w{i}" class="define" type="search" placeholder="Define a word…" '
         f'oninput="defineWord({i})" autocomplete="off">'
-        f'<span class="vtip">Stuck in full screen?<br>Press <b>Ctrl&nbsp;+&nbsp;Tab</b></span></div>'
+        f'<button class="examback" type="button" onclick="backToExam()">&#8617; Back to my exam</button></div>'
         f'<div class="results" id="res{i}"></div>'
         f'<div class="defpop" id="def{i}"></div>'
         f'<iframe id="f{i}" title="{t}" allow="fullscreen \'none\'"></iframe></div>'
