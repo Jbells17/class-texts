@@ -97,6 +97,10 @@ CSS = """
  .backmsg{display:none;position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:90;max-width:min(520px,92vw);background:#fff;color:var(--ink);border:3px solid #1f6f3f;border-radius:10px;padding:1rem 1.2rem;box-shadow:0 10px 40px rgba(0,0,0,.35);font-family:-apple-system,system-ui,sans-serif;font-size:1rem;line-height:1.5}
  .backmsg b{color:#1f6f3f}
  .inframe .examback,.inframe .chromebook-tip{display:none}
+ #resume{display:none;margin:0 0 .8rem}
+ .resumebtn{display:block;width:100%;text-align:left;background:#eef6f0;color:#185a33;border:2px solid #1f6f3f;border-radius:10px;padding:.6rem .95rem;font-size:1.02rem;font-weight:700;cursor:pointer;font-family:-apple-system,system-ui,sans-serif}
+ .resumebtn i{font-family:Georgia,serif}
+ .resumebtn:hover,.resumebtn:focus-visible{background:#dcefe2}
 """
 
 APP = r"""
@@ -188,7 +192,39 @@ APP = r"""
     var dp=document.getElementById('def'+i); if(dp){ dp.style.display='none'; dp.innerHTML=''; }
     STATE[i]={matches:[],cur:-1,curPage:1,lastWord:''};
     OPEN=i;
+    remember(i,1);
     loadDict();  // warm the dictionary in the background so the first lookup is instant
+  };
+  // "Continue reading" (added 12/2026): on older Chromebooks LDB opens the room
+  // as its own window, and "Back to my exam" closes it, so reopening the room
+  // would start over at the menu. The room remembers the last text (by title,
+  // so adding or removing texts can't point it at the wrong one) and the last
+  // page a search jumped to, and offers a button for it on the menu. It is an
+  // offer, never automatic, and it expires after RESUME_HOURS so a later quiz
+  // starts clean. Plain scrolling inside the PDF viewer can't be seen by the
+  // page, so only search jumps update the page. Keyed by room path; storage
+  // failures (LDB, private modes) just mean no button.
+  var RESUME_HOURS=3, RKEY='rr-resume:'+location.pathname;
+  function cardTitle(i){ var b=document.querySelector('#v'+i+' .vbar b'); return b?b.textContent:''; }
+  function remember(i,p){
+    try{ localStorage.setItem(RKEY, JSON.stringify({t:cardTitle(i), p:p||1, at:Date.now()})); }catch(e){}
+  }
+  function offerResume(){
+    var box=document.getElementById('resume'); if(!box) return;
+    var r=null;
+    try{ r=JSON.parse(localStorage.getItem(RKEY)||'null'); }catch(e){}
+    if(!r || !r.t || !r.at || Date.now()-r.at > RESUME_HOURS*3600*1000) return;
+    var idx=-1, n=document.querySelectorAll('.viewer').length;
+    for(var k=0;k<n;k++){ if(cardTitle(k)===r.t){ idx=k; break; } }
+    if(idx<0) return;
+    var p=(r.p>1)?r.p:1;
+    box.innerHTML='<button class="resumebtn" type="button" onclick="resumeText('+idx+','+p+')">'
+      +'&#8617; Continue reading: <i>'+esc(r.t)+'</i>'+(p>1?', p.&nbsp;'+p:'')+'</button>';
+    box.style.display='block';
+  }
+  window.resumeText=function(i,p){
+    openText(i);
+    if(p>1){ gotoPage(i,p); STATE[i].curPage=p; }
   };
   window.closeText=function(i){
     OPEN=null;
@@ -203,6 +239,7 @@ APP = r"""
     // fresh load at the target page.
     f.src='about:blank';
     setTimeout(function(){ f.src=u; f.dataset.loaded='1'; }, 40);
+    remember(i,p);
   };
   function render(i,query){
     var panel=document.getElementById('res'+i);
@@ -299,6 +336,7 @@ APP = r"""
         : '<div class="nores">No definition found for &ldquo;'+esc(raw)+'&rdquo;.</div>') + findBtn;
     });
   };
+  offerResume();
 })();
 </script>
 """
@@ -313,6 +351,7 @@ HEAD = (
     '<button class="examback" type="button" onclick="backToExam()">&#8617; Back to my exam</button></div></header>\n'
     '<p class="note">Click a text to open it. Inside a text, the search box jumps to a page and the define box looks up a word. '
     '<span class="chromebook-tip"><b>Stuck?</b> Click the green <b>Back to my exam</b> button, or press <b>Ctrl&nbsp;+&nbsp;Tab</b>.</span></p>\n'
+    '<div id="resume"></div>\n'
     '<div class="backmsg" id="backmsg" role="alert">This page couldn\'t take you back by itself. '
     'Press <b>Ctrl&nbsp;+&nbsp;Tab</b>. If that doesn\'t work, raise your hand. <b>Your answers are saved.</b>'
     '<div style="text-align:right;margin-top:.6rem"><button class="examback" type="button" onclick="hideBackMsg()">OK</button></div></div>\n'
