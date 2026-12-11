@@ -350,10 +350,10 @@ HEAD = (
     "<header><div class=\"topline\"><div><h1>%TITLE%</h1><p class=\"subtitle\">Texts available during this quiz</p></div>"
     '<button class="examback" type="button" onclick="backToExam()">&#8617; Back to my exam</button></div></header>\n'
     '<p class="note">Click a text to open it. Inside a text, the search box jumps to a page and the define box looks up a word. '
-    '<span class="chromebook-tip"><b>Stuck?</b> Click the green <b>Back to my exam</b> button, or press <b>Ctrl&nbsp;+&nbsp;Tab</b>.</span></p>\n'
+    '<span class="chromebook-tip"><b>Stuck?</b> Click the green <b>Back to my exam</b> button. Still stuck? Press the reload key <b>&#8635;</b> on your keyboard.</span></p>\n'
     '<div id="resume"></div>\n'
     '<div class="backmsg" id="backmsg" role="alert">This page couldn\'t take you back by itself. '
-    'Press <b>Ctrl&nbsp;+&nbsp;Tab</b>. If that doesn\'t work, raise your hand. <b>Your answers are saved.</b>'
+    'Press the reload key <b>&#8635;</b> (top row of your keyboard, above 3 and 4). If that doesn\'t work, press <b>Ctrl&nbsp;+&nbsp;Tab</b>. Still stuck? Raise your hand. <b>Your answers are saved.</b>'
     '<div style="text-align:right;margin-top:.6rem"><button class="examback" type="button" onclick="hideBackMsg()">OK</button></div></div>\n'
 ).replace("%TITLE%", TITLE)
 
@@ -381,7 +381,8 @@ for i, p in enumerate(pdfs):
         f'autocomplete="off">'
         f'<input id="w{i}" class="define" type="search" placeholder="Define a word…" '
         f'oninput="defineWord({i})" autocomplete="off">'
-        f'<button class="examback" type="button" onclick="backToExam()">&#8617; Back to my exam</button></div>'
+        f'<button class="examback" type="button" onclick="backToExam()">&#8617; Back to my exam</button>'
+        f'<span class="vtip chromebook-tip">Stuck? Press <b style="font-family:inherit">&#8635;</b><br>on your keyboard.</span></div>'
         f'<div class="results" id="res{i}"></div>'
         f'<div class="defpop" id="def{i}"></div>'
         f'<iframe id="f{i}" title="{t}" allow="fullscreen \'none\'"></iframe></div>'
